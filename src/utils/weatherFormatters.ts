@@ -51,8 +51,13 @@ export function iconUrl(icon: string): string {
   return `https://openweathermap.org/img/wn/${icon}@2x.png`;
 }
 
+const DESCRIPTION_OVERRIDES: Record<string, string> = {
+  димка: "легкий дим",
+};
+
 export function capitalize(text: string): string {
-  return text.length > 0 ? text[0].toUpperCase() + text.slice(1) : text;
+  const value = DESCRIPTION_OVERRIDES[text.toLowerCase()] ?? text;
+  return value.length > 0 ? value[0].toUpperCase() + value.slice(1) : value;
 }
 
 export function groupForecastByDay(
