@@ -122,3 +122,14 @@ export function nearestCities(
     .slice(0, count)
     .map((entry) => entry.city);
 }
+
+export function weatherTheme(main: string, icon: string): string {
+  const night = icon.endsWith("n");
+  const key = main.toLowerCase();
+  if (key === "thunderstorm") return "storm";
+  if (key === "rain" || key === "drizzle") return "rain";
+  if (key === "snow") return "snow";
+  if (key === "clear") return night ? "night" : "clear";
+  if (key === "clouds") return night ? "night" : "clouds";
+  return night ? "night" : "mist";
+}

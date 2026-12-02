@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { SearchCityForm } from "../components/SearchCityForm";
 import { useCurrentWeather } from "../hooks/useWeather";
+import { weatherTheme } from "../utils/weatherFormatters";
 
 function linkClass({ isActive }: { isActive: boolean }): string {
   return isActive ? "nav__link nav__link--active" : "nav__link";
@@ -9,6 +11,12 @@ function linkClass({ isActive }: { isActive: boolean }): string {
 export function RootLayout() {
   const { search } = useLocation();
   const { data } = useCurrentWeather();
+  const condition = data?.weather[0];
+  const theme = condition ? weatherTheme(condition.main, condition.icon) : "default";
+
+  useEffect(() => {
+    document.body.dataset.theme = theme;
+  }, [theme]);
 
   return (
     <div className="app-container">
