@@ -25,7 +25,7 @@ export function NearbyPlacesGrid({ coord }: NearbyPlacesGridProps) {
   });
 
   return (
-    <section className="card" aria-label="Найближчі міста">
+    <section className="card nearby-card" aria-label="Найближчі міста">
       <h2 className="card__title">Найближчі міста</h2>
       <div className="nearby">
         {cities.map((city, index) => {

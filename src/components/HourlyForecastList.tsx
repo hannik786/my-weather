@@ -19,7 +19,7 @@ export function HourlyForecastList({
   timezone,
 }: HourlyForecastListProps) {
   return (
-    <section className="card" aria-label={title}>
+    <section className="card hourly-card" aria-label={title}>
       <h2 className="card__title">{title}</h2>
       {items.length === 0 ? (
         <p className="state-box__text">Немає даних прогнозу на цей день.</p>
