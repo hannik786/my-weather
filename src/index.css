@@ -676,10 +676,51 @@ button {
 
   .hourly__row {
     grid-template-columns: 50px 40px 1fr 44px 44px;
-    padding: 6px 4px;
+    grid-template-areas:
+      "time icon desc temp feels"
+      ". . wind wind wind";
+    row-gap: 0;
+    padding: 8px 4px;
   }
 
-  .hourly__wind {
+  .hourly__row > :nth-child(1) {
+    grid-area: time;
+  }
+
+  .hourly__row > :nth-child(2) {
+    grid-area: icon;
+  }
+
+  .hourly__row > :nth-child(3) {
+    grid-area: desc;
+  }
+
+  .hourly__row > :nth-child(4) {
+    grid-area: temp;
+  }
+
+  .hourly__row > :nth-child(5) {
+    grid-area: feels;
+  }
+
+  .hourly__row > :nth-child(6) {
+    grid-area: wind;
+  }
+
+  .hourly__row .hourly__wind {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .hourly__row .hourly__wind::before {
+    content: "Вітер: ";
+  }
+
+  .hourly__row--head {
+    grid-template-areas: "time icon desc temp feels";
+  }
+
+  .hourly__row--head .hourly__wind {
     display: none;
   }
 
