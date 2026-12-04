@@ -152,7 +152,7 @@ export function SearchCityForm({ resolvedCity }: SearchCityFormProps) {
           title="Моє місто"
           aria-label="Моє місто"
         >
-          📍 Моє місто
+          Моє місто
         </button>
         <button type="submit" className="btn" disabled={isSubmitting}>
           Знайти

@@ -29,6 +29,11 @@ export function RootLayout() {
             </span>
             <h1 className="app-header__title">MY WEATHER</h1>
           </div>
+          <div className="app-header__search">
+            <SearchCityForm resolvedCity={data?.name} />
+          </div>
+        </div>
+        <div className="app-header__bar">
           <nav className="nav">
             <NavLink to={{ pathname: "/", search }} end className={linkClass}>
               Сьогодні
@@ -37,9 +42,8 @@ export function RootLayout() {
               Прогноз на 5 днів
             </NavLink>
           </nav>
+          <UnitsToggle />
         </div>
-        <SearchCityForm resolvedCity={data?.name} />
-        <UnitsToggle />
       </header>
       <main className="app-main">
         <Outlet />
