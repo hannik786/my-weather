@@ -88,3 +88,19 @@ export interface NearbyCity {
   lat: number;
   lon: number;
 }
+
+export interface GeoResultDTO {
+  name: string;
+  local_names?: Record<string, string>;
+  lat: number;
+  lon: number;
+  country: string;
+  state?: string;
+}
+
+export interface CitySuggestion {
+  key: string;
+  label: string;
+  sub: string;
+  query: string;
+}

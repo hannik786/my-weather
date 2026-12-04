@@ -2,6 +2,7 @@ import axios from "axios";
 import type {
   CurrentWeatherDTO,
   ForecastResponseDTO,
+  GeoResultDTO,
   WeatherTarget,
 } from "../types";
 
@@ -35,6 +36,21 @@ export async function getForecast(
 ): Promise<ForecastResponseDTO> {
   const { data } = await weatherClient.get<ForecastResponseDTO>("/forecast", {
     params: targetParams(target),
+  });
+  return data;
+}
+
+export const geoClient = axios.create({
+  baseURL: "https://api.openweathermap.org/geo/1.0",
+  timeout: 8000,
+  params: {
+    appid: import.meta.env.VITE_OWM_API_KEY,
+  },
+});
+
+export async function searchGeoCities(query: string): Promise<GeoResultDTO[]> {
+  const { data } = await geoClient.get<GeoResultDTO[]>("/direct", {
+    params: { q: query, limit: 6 },
   });
   return data;
 }

@@ -735,6 +735,14 @@ button {
   background: rgba(255, 255, 255, 0.2);
 }
 
+.settings-toggle {
+  display: none;
+}
+
+.units-panel {
+  display: block;
+}
+
 .units {
   display: flex;
   flex-wrap: wrap;
@@ -924,13 +932,39 @@ button {
   }
 
   .app-header__bar {
-    flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 10px;
   }
 
   .nav {
-    width: 100%;
+    flex: 1;
+  }
+
+  .settings-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .settings-toggle[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .units-panel {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .units-panel--open {
+    display: block;
   }
 
   .nav__link {

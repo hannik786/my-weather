@@ -1,11 +1,19 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import { z } from "zod";
+import { searchGeoCities } from "../api/weatherApi";
 import { searchCities } from "../data/cities";
-import type { NearbyCity } from "../types";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
+import type { CitySuggestion } from "../types";
+import {
+  geoToSuggestion,
+  localToSuggestion,
+  suggestionName,
+  uniqueSuggestions,
+} from "../utils/suggestions";
 
 const searchSchema = z.object({
   city: z
@@ -51,10 +59,25 @@ export function SearchCityForm({ resolvedCity }: SearchCityFormProps) {
   }, [resolvedCity, reset]);
 
   const cityValue = watch("city") ?? "";
-  const suggestions = searchCities(cityValue);
+  const debounced = useDebouncedValue(cityValue.trim(), 300);
+
+  const geo = useQuery({
+    queryKey: ["geo", "suggest", debounced.toLowerCase()],
+    queryFn: () => searchGeoCities(debounced),
+    enabled: open && debounced.length >= 2,
+    staleTime: 1000 * 60 * 10,
+    retry: false,
+  });
+
+  const apiSuggestions = uniqueSuggestions((geo.data ?? []).map(geoToSuggestion));
+  const localSuggestions = searchCities(cityValue).map(localToSuggestion);
+  const suggestions =
+    apiSuggestions.length > 0 && debounced === cityValue.trim()
+      ? apiSuggestions
+      : localSuggestions;
   const isExact =
     suggestions.length === 1 &&
-    suggestions[0].name.toLowerCase() === cityValue.trim().toLowerCase();
+    suggestionName(suggestions[0]).toLowerCase() === cityValue.trim().toLowerCase();
   const showList = open && suggestions.length > 0 && !isExact;
 
   const { onChange, onBlur, ...cityField } = register("city");
@@ -64,9 +87,9 @@ export function SearchCityForm({ resolvedCity }: SearchCityFormProps) {
     setSearchParams({ city: values.city.trim() });
   };
 
-  const selectCity = (city: NearbyCity) => {
-    setValue("city", city.name);
-    setSearchParams({ city: city.name });
+  const selectSuggestion = (suggestion: CitySuggestion) => {
+    setValue("city", suggestionName(suggestion));
+    setSearchParams({ city: suggestion.query });
     setOpen(false);
     setActive(-1);
   };
@@ -87,7 +110,7 @@ export function SearchCityForm({ resolvedCity }: SearchCityFormProps) {
       setActive((prev) => (prev <= 0 ? suggestions.length - 1 : prev - 1));
     } else if (event.key === "Enter" && active >= 0) {
       event.preventDefault();
-      selectCity(suggestions[active]);
+      selectSuggestion(suggestions[active]);
     } else if (event.key === "Escape") {
       setOpen(false);
     }
@@ -123,9 +146,9 @@ export function SearchCityForm({ resolvedCity }: SearchCityFormProps) {
           />
           {showList && (
             <ul id="city-suggestions" className="suggest" role="listbox">
-              {suggestions.map((city, index) => (
+              {suggestions.map((suggestion, index) => (
                 <li
-                  key={city.name}
+                  key={suggestion.key}
                   role="option"
                   aria-selected={index === active}
                   className={
@@ -135,11 +158,11 @@ export function SearchCityForm({ resolvedCity }: SearchCityFormProps) {
                   }
                   onMouseDown={(event) => {
                     event.preventDefault();
-                    selectCity(city);
+                    selectSuggestion(suggestion);
                   }}
                 >
-                  <span>{city.uk}</span>
-                  <span className="suggest__sub">{city.name}</span>
+                  <span>{suggestion.label}</span>
+                  <span className="suggest__sub">{suggestion.sub}</span>
                 </li>
               ))}
             </ul>
