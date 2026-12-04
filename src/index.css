@@ -717,7 +717,12 @@ button {
   font-size: 0.82rem;
 }
 
+.btn__icon {
+  flex-shrink: 0;
+}
+
 .btn--ghost {
+  gap: 8px;
   background: var(--glass-strong);
   color: var(--text);
   border: 1px solid var(--glass-border);
@@ -872,16 +877,115 @@ button {
     display: none;
   }
 
-  .search-form__row {
-    flex-wrap: wrap;
+  .app-header {
+    gap: 12px;
+    margin-bottom: 18px;
   }
 
-  .search-form__field {
+  .app-header__top {
+    gap: 12px;
+  }
+
+  .app-header__icon-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .app-header__icon {
+    font-size: 20px;
+  }
+
+  .app-header__title {
+    font-size: 0.95rem;
+    letter-spacing: 0.26em;
+  }
+
+  .app-header__search {
     flex: 1 1 100%;
   }
 
+  .search-form__row {
+    gap: 8px;
+  }
+
+  .search-form__input {
+    padding: 11px 16px;
+    font-size: 0.95rem;
+  }
+
   .search-form__row .btn {
+    padding: 11px 16px;
+    font-size: 0.9rem;
+  }
+
+  .btn__label {
+    display: none;
+  }
+
+  .app-header__bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav__link {
     flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+
+  .units {
+    width: 100%;
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  .units__group {
+    flex: 1;
+  }
+
+  .units__btn {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+  }
+
+  .current__main {
+    gap: 4px 14px;
+  }
+
+  .current__icon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .current__city {
+    font-size: 1.6rem;
+  }
+
+  .current__sun {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .sun-item__label {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
+  .sun-item__value {
+    font-size: 1.05rem;
+  }
+
+  .card__title {
+    font-size: 0.68rem;
+    margin-bottom: 12px;
   }
 }
 
