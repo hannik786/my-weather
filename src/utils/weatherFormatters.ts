@@ -1,4 +1,10 @@
-import type { DayGroup, ForecastItemDTO, NearbyCity } from "../types";
+import type {
+  DayGroup,
+  ForecastItemDTO,
+  NearbyCity,
+  TempUnit,
+  WindUnit,
+} from "../types";
 
 const pad = (value: number): string => String(value).padStart(2, "0");
 
@@ -39,12 +45,27 @@ export function degToCompass(deg: number): string {
   return COMPASS[Math.round(deg / 45) % 8];
 }
 
-export function formatWind(speedMs: number, deg: number): string {
-  return `${Math.round(speedMs * 3.6)} км/год ${degToCompass(deg)}`;
+export function formatWind(
+  speedMs: number,
+  deg: number,
+  unit: WindUnit = "kmh",
+): string {
+  const value =
+    unit === "ms" ? Math.round(speedMs * 10) / 10 : Math.round(speedMs * 3.6);
+  const label = unit === "ms" ? "м/с" : "км/год";
+  return `${value} ${label} ${degToCompass(deg)}`;
 }
 
-export function formatTemp(value: number): string {
-  return `${Math.round(value)}°`;
+export function convertTemp(value: number, unit: TempUnit = "c"): number {
+  return unit === "f" ? (value * 9) / 5 + 32 : value;
+}
+
+export function formatTemp(value: number, unit: TempUnit = "c"): string {
+  return `${Math.round(convertTemp(value, unit))}°`;
+}
+
+export function formatTempUnit(value: number, unit: TempUnit = "c"): string {
+  return `${formatTemp(value, unit)}${unit === "f" ? "F" : "C"}`;
 }
 
 export function iconUrl(icon: string): string {

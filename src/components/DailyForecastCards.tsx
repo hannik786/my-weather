@@ -1,3 +1,4 @@
+import { useUnits } from "../hooks/useUnits";
 import type { DayGroup } from "../types";
 import {
   capitalize,
@@ -19,6 +20,8 @@ export function DailyForecastCards({
   timezone,
   onSelect,
 }: DailyForecastCardsProps) {
+  const { temp: unit } = useUnits();
+
   return (
     <section className="days" aria-label="Прогноз на 5 днів">
       {days.map((day) => (
@@ -39,7 +42,7 @@ export function DailyForecastCards({
           </span>
           <img className="day-card__icon" src={iconUrl(day.icon)} alt="" />
           <strong className="day-card__temp">
-            {formatTemp(day.max)} / {formatTemp(day.min)}
+            {formatTemp(day.max, unit)} / {formatTemp(day.min, unit)}
           </strong>
           <span className="day-card__desc">{capitalize(day.description)}</span>
         </button>

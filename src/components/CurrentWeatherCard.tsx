@@ -1,10 +1,11 @@
+import { useUnits } from "../hooks/useUnits";
 import type { CurrentWeatherDTO } from "../types";
 import {
   capitalize,
   formatCityDate,
   formatCityTime,
   formatDayDuration,
-  formatTemp,
+  formatTempUnit,
   iconUrl,
 } from "../utils/weatherFormatters";
 
@@ -13,6 +14,7 @@ interface CurrentWeatherCardProps {
 }
 
 export function CurrentWeatherCard({ data }: CurrentWeatherCardProps) {
+  const { temp: unit } = useUnits();
   const condition = data.weather[0];
 
   return (
@@ -43,11 +45,11 @@ export function CurrentWeatherCard({ data }: CurrentWeatherCardProps) {
             height={96}
           />
         )}
-        <div className="current__temp">{formatTemp(data.main.temp)}C</div>
+        <div className="current__temp">{formatTempUnit(data.main.temp, unit)}</div>
         <div>
           <p className="current__desc">{capitalize(condition?.description ?? "")}</p>
           <p className="current__feels">
-            Відчувається як {formatTemp(data.main.feels_like)}C
+            Відчувається як {formatTempUnit(data.main.feels_like, unit)}
           </p>
         </div>
       </div>

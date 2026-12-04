@@ -6,6 +6,7 @@ import { DailyForecastCards } from "../components/DailyForecastCards";
 import { ErrorState } from "../components/ErrorState";
 import { HourlyForecastList } from "../components/HourlyForecastList";
 import { Skeleton } from "../components/Skeleton";
+import { TemperatureChart } from "../components/TemperatureChart";
 import { DEFAULT_CITY } from "../data/cities";
 import { useForecast } from "../hooks/useWeather";
 import { formatCityDate, groupForecastByDay } from "../utils/weatherFormatters";
@@ -53,6 +54,12 @@ export function ForecastPage() {
     );
   }
 
+  const dayLabel = formatCityDate(activeDay.dt, timezone, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+
   return (
     <>
       <DailyForecastCards
@@ -61,12 +68,13 @@ export function ForecastPage() {
         timezone={timezone}
         onSelect={setSelected}
       />
+      <TemperatureChart
+        title={`Графік температури — ${dayLabel}`}
+        items={activeDay.items}
+        timezone={timezone}
+      />
       <HourlyForecastList
-        title={`Погодинний прогноз — ${formatCityDate(activeDay.dt, timezone, {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-        })}`}
+        title={`Погодинний прогноз — ${dayLabel}`}
         items={activeDay.items}
         timezone={timezone}
       />

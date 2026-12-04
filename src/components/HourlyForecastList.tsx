@@ -1,3 +1,4 @@
+import { useUnits } from "../hooks/useUnits";
 import type { ForecastItemDTO } from "../types";
 import {
   capitalize,
@@ -18,6 +19,8 @@ export function HourlyForecastList({
   items,
   timezone,
 }: HourlyForecastListProps) {
+  const { temp: unit, wind: windUnit } = useUnits();
+
   return (
     <section className="card hourly-card" aria-label={title}>
       <h2 className="card__title">{title}</h2>
@@ -48,12 +51,12 @@ export function HourlyForecastList({
                   <span />
                 )}
                 <span>{capitalize(condition?.description ?? "")}</span>
-                <span>{formatTemp(item.main.temp)}</span>
+                <span>{formatTemp(item.main.temp, unit)}</span>
                 <span className="hourly__feels">
-                  {formatTemp(item.main.feels_like)}
+                  {formatTemp(item.main.feels_like, unit)}
                 </span>
                 <span className="hourly__wind">
-                  {formatWind(item.wind.speed, item.wind.deg)}
+                  {formatWind(item.wind.speed, item.wind.deg, windUnit)}
                 </span>
               </li>
             );

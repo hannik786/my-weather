@@ -6,6 +6,7 @@ import { CurrentWeatherCard } from "../components/CurrentWeatherCard";
 import { ErrorState } from "../components/ErrorState";
 import { HourlyForecastList } from "../components/HourlyForecastList";
 import { NearbyPlacesGrid } from "../components/NearbyPlacesGrid";
+import { TemperatureChart } from "../components/TemperatureChart";
 import { Skeleton } from "../components/Skeleton";
 import { DEFAULT_CITY } from "../data/cities";
 import { useCurrentWeather, useForecast } from "../hooks/useWeather";
@@ -57,11 +58,18 @@ export function TodayPage() {
           onRetry={() => void forecast.refetch()}
         />
       ) : (
-        <HourlyForecastList
-          title="Погодинний прогноз"
-          items={todayItems}
-          timezone={forecast.data.city.timezone}
-        />
+        <>
+          <TemperatureChart
+            title="Температура на 24 години"
+            items={forecast.data.list.slice(0, 9)}
+            timezone={forecast.data.city.timezone}
+          />
+          <HourlyForecastList
+            title="Погодинний прогноз"
+            items={todayItems}
+            timezone={forecast.data.city.timezone}
+          />
+        </>
       )}
       <NearbyPlacesGrid coord={current.data.coord} />
     </>

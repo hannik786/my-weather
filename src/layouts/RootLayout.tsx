@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { SearchCityForm } from "../components/SearchCityForm";
+import { UnitsToggle } from "../components/UnitsToggle";
 import { useCurrentWeather } from "../hooks/useWeather";
 import { weatherTheme } from "../utils/weatherFormatters";
 
@@ -38,6 +39,7 @@ export function RootLayout() {
           </nav>
         </div>
         <SearchCityForm resolvedCity={data?.name} />
+        <UnitsToggle />
       </header>
       <main className="app-main">
         <Outlet />

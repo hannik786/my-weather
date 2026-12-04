@@ -171,6 +171,8 @@ button {
 }
 
 .app-header {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -657,6 +659,140 @@ button {
   font-weight: 300;
 }
 
+.search-form__field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-form__field .search-form__input {
+  width: 100%;
+}
+
+.suggest {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  list-style: none;
+  padding: 6px;
+  background: rgba(15, 25, 45, 0.94);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.6);
+}
+
+.suggest__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.suggest__item:hover,
+.suggest__item--active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.suggest__sub {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.btn--ghost {
+  background: var(--glass-strong);
+  color: var(--text);
+  border: 1px solid var(--glass-border);
+  text-shadow: inherit;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.units {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.units__group {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.units__btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-shadow: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.units__btn--active {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--text);
+}
+
+.chart-card {
+  order: 3;
+}
+
+.chart {
+  width: 100%;
+  min-height: 210px;
+  overflow: hidden;
+}
+
+.chart svg {
+  display: block;
+}
+
+.chart__base {
+  stroke: var(--divider);
+  stroke-width: 1;
+}
+
+.chart__line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.chart__dot {
+  fill: #ffffff;
+}
+
+.chart__temp {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.chart__time {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
 @media (max-width: 860px) {
   .current,
   .nearby-card {
@@ -725,7 +861,15 @@ button {
   }
 
   .search-form__row {
-    flex-direction: column;
+    flex-wrap: wrap;
+  }
+
+  .search-form__field {
+    flex: 1 1 100%;
+  }
+
+  .search-form__row .btn {
+    flex: 1;
   }
 }
 

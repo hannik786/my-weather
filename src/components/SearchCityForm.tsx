@@ -1,8 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import { z } from "zod";
+import { searchCities } from "../data/cities";
+import type { NearbyCity } from "../types";
 
 const searchSchema = z.object({
   city: z
@@ -25,11 +28,16 @@ interface SearchCityFormProps {
 export function SearchCityForm({ resolvedCity }: SearchCityFormProps) {
   "use no memo";
 
+  const queryClient = useQueryClient();
   const [, setSearchParams] = useSearchParams();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
   const {
     register,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<SearchValues>({
     resolver: zodResolver(searchSchema),
@@ -42,22 +50,110 @@ export function SearchCityForm({ resolvedCity }: SearchCityFormProps) {
     }
   }, [resolvedCity, reset]);
 
+  const cityValue = watch("city") ?? "";
+  const suggestions = searchCities(cityValue);
+  const isExact =
+    suggestions.length === 1 &&
+    suggestions[0].name.toLowerCase() === cityValue.trim().toLowerCase();
+  const showList = open && suggestions.length > 0 && !isExact;
+
+  const { onChange, onBlur, ...cityField } = register("city");
+
   const onSubmit = (values: SearchValues) => {
+    setOpen(false);
     setSearchParams({ city: values.city.trim() });
+  };
+
+  const selectCity = (city: NearbyCity) => {
+    setValue("city", city.name);
+    setSearchParams({ city: city.name });
+    setOpen(false);
+    setActive(-1);
+  };
+
+  const handleMyLocation = () => {
+    void queryClient.invalidateQueries({ queryKey: ["geolocation"] });
+    setOpen(false);
+    setSearchParams({});
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (!showList) return;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActive((prev) => (prev + 1) % suggestions.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActive((prev) => (prev <= 0 ? suggestions.length - 1 : prev - 1));
+    } else if (event.key === "Enter" && active >= 0) {
+      event.preventDefault();
+      selectCity(suggestions[active]);
+    } else if (event.key === "Escape") {
+      setOpen(false);
+    }
   };
 
   return (
     <form className="search-form" onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="search-form__row">
-        <input
-          type="search"
-          className="search-form__input"
-          placeholder="Пошук міста"
-          aria-label="Місто"
-          aria-invalid={errors.city ? "true" : "false"}
-          autoComplete="off"
-          {...register("city")}
-        />
+        <div className="search-form__field">
+          <input
+            type="search"
+            className="search-form__input"
+            placeholder="Пошук міста"
+            aria-label="Місто"
+            aria-invalid={errors.city ? "true" : "false"}
+            aria-autocomplete="list"
+            aria-expanded={showList}
+            aria-controls="city-suggestions"
+            role="combobox"
+            autoComplete="off"
+            {...cityField}
+            onChange={(event) => {
+              void onChange(event);
+              setOpen(true);
+              setActive(-1);
+            }}
+            onBlur={(event) => {
+              void onBlur(event);
+              setOpen(false);
+            }}
+            onFocus={() => setOpen(true)}
+            onKeyDown={handleKeyDown}
+          />
+          {showList && (
+            <ul id="city-suggestions" className="suggest" role="listbox">
+              {suggestions.map((city, index) => (
+                <li
+                  key={city.name}
+                  role="option"
+                  aria-selected={index === active}
+                  className={
+                    index === active
+                      ? "suggest__item suggest__item--active"
+                      : "suggest__item"
+                  }
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    selectCity(city);
+                  }}
+                >
+                  <span>{city.uk}</span>
+                  <span className="suggest__sub">{city.name}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <button
+          type="button"
+          className="btn btn--ghost"
+          onClick={handleMyLocation}
+          title="Моє місто"
+          aria-label="Моє місто"
+        >
+          📍 Моє місто
+        </button>
         <button type="submit" className="btn" disabled={isSubmitting}>
           Знайти
         </button>

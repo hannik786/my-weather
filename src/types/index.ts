@@ -73,8 +73,18 @@ export interface DayGroup {
   description: string;
 }
 
+export type TempUnit = "c" | "f";
+
+export type WindUnit = "kmh" | "ms";
+
+export interface Units {
+  temp: TempUnit;
+  wind: WindUnit;
+}
+
 export interface NearbyCity {
   name: string;
+  uk: string;
   lat: number;
   lon: number;
 }

@@ -3,6 +3,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import { getCurrentWeather } from "../api/weatherApi";
 import { REGIONAL_CITIES } from "../data/cities";
+import { useUnits } from "../hooks/useUnits";
 import type { CoordsDTO } from "../types";
 import { formatTemp, iconUrl, nearestCities } from "../utils/weatherFormatters";
 
@@ -12,6 +13,7 @@ interface NearbyPlacesGridProps {
 
 export function NearbyPlacesGrid({ coord }: NearbyPlacesGridProps) {
   const [, setSearchParams] = useSearchParams();
+  const { temp: unit } = useUnits();
   const cities = useMemo(
     () => nearestCities(REGIONAL_CITIES, coord.lat, coord.lon, 4),
     [coord.lat, coord.lon],
@@ -51,7 +53,7 @@ export function NearbyPlacesGrid({ coord }: NearbyPlacesGridProps) {
                     />
                   )}
                   <strong className="nearby__temp">
-                    {formatTemp(result.data.main.temp)}
+                    {formatTemp(result.data.main.temp, unit)}
                   </strong>
                 </span>
               )}
